@@ -1,5 +1,12 @@
 
-# Lively Wallpaper
+<p align="center">
+  <img alt="Files Logo" src="resources/figma_promo_16x9.jpg" width="450" />
+  <h2 align="center">Lively Wallpaper</h2>
+  <p align="center">
+    <a href="https://livelywallpaper.net"><img alt="Website: livelywallpaper.net" src="https://img.shields.io/badge/Website-livelywallpaper.net-2ea44f?style=for-the-badge&logo=googlechrome&logoColor=white" height="40"></a>
+  </p>
+</p>
+
 [![GitHub release](https://img.shields.io/github/release/rocksdanister/lively/all.svg)](https://github.com/rocksdanister/lively/releases)
 [![Github all releases](https://img.shields.io/github/downloads/rocksdanister/lively/total.svg)](https://github.com/rocksdanister/lively/releases)
 [![GitHub stars](https://img.shields.io/github/stars/rocksdanister/lively.svg)](https://github.com/rocksdanister/lively/stargazers)
@@ -10,19 +17,15 @@
 - [About](#about)
 - [Features](#features)
 - [Download](#download)
-- [Problems](#problems)
-- [Contributing](#contributing)
 - [Support](#support)
 - [License](#license)
 
 ## About
 <img src="/resources/main_preview.gif" width="600" height="338"/>
 
-Lively is the only animated desktop wallpaper application that you will need.
+Animated desktop wallpapers, bring your desktop to life!
 
-<img src="/resources/main_dragdrop.gif" width="600" height="338"/>
-
-Its super easy.. barely an inconvenience, just drag & drop the files or webpages to set as wallpaper.
+**Official website: [livelywallpaper.net](https://livelywallpaper.net)**
 
 #### Join Discussions:
 * <a href="https://www.reddit.com/r/LivelyWallpaper/">Reddit</a>
@@ -30,40 +33,12 @@ Its super easy.. barely an inconvenience, just drag & drop the files or webpages
 
 ## Features
 *Wait a sec, preview gif clips take some time to load.*
-#### Videos / GIFs
-<img src="/resources/wallpaper_video.gif" width="600" height="338"/>
-
-<a href="https://visualdon.uk/project/eternal-light/">Eternal Light</a> by VISUALDON
-* Powered by mpv / vlc player.
-* Customize videos with filters.
-* Hardware Acceleration supported.
-* Supports integer scaler for sharp image.
-#### Webpages
-<img src="/resources/wallpaper_html.gif" width="600" height="338"/>
-
-<a href="http://louie.co.nz/25th_hour/"> 25th Hour</a> by Loius Coyle
-* Load HTML file or web address as wallpaper.
-* Runs webgl, javascript.. basically anything that works on chrome.
-* Audio Reactive Wallpaper support.
-#### Video Streams
-<img src="/resources/wallpaper_yt.gif" width="600" height="338"/>
-
-* Just drag & drop stream links.
-* Adjustable video quality.
-* Autofills wallpaper data.
-#### Shaders
-<img src="/resources/wallpaper_shadertoy.gif" width="600" height="338"/>
-
-<a href="https://www.shadertoy.com/view/ltffzl">Heartfelt </a> by BigWIngs
-* Run GLSL shaders in browser.
-* Custom shader renderer (coming soon.)
-* Shadertoy.com urls are supported as wallpaper.
-#### Games & Applications
-<img src="/resources/wallpaper_emulator.gif" width="600" height="338"/>
-
-* Support Unity, Godot games as wallpaper.
-* Limited support for gui applications as wallpaper.
-* [Learn more..](https://github.com/rocksdanister/lively/wiki/Application-Wallpaper)
+#### Types Of Wallpapers
+| Wallpaper | Example |  Interactive | Resolution | Performance |
+|--|--|--|--|--|
+| Video/GIF | <img src="/resources/wallpaper_video.gif" width="256" height="144"/><br><a href="https://www.pexels.com/video/blue-texture-abstract-leaves-7710243/">Video</a> by Rostislav Uzunov | No| Fixed | Fixed |
+| Webpage | <img src="/resources/wallpaper_html.gif" width="256" height="144"/><br><a href="http://louie.co.nz/25th_hour/"> 25th Hour</a> by Loius Coyle  | Yes| Variable | Variable |
+| Application/Games | <img src="/resources/wallpaper_emulator.gif" width="256" height="144"/><br>Run Unity or Godot games as wallpaper | Yes | Variable | Variable |
 #### Screensavers
 <img src="/resources/screen_saver.gif" width="600" height="338"/>
 
@@ -72,71 +47,65 @@ Its super easy.. barely an inconvenience, just drag & drop the files or webpages
 * Multiple monitor supported.
 * [Learn more..](https://github.com/rocksdanister/lively/wiki/Screen-Saver)
 #### Automation
-<img src="/resources/cmd_rm.gif" width="600" height="338"/>
+<img src="/resources/rotary_demo.gif" width="600" height="338"/>
 
 * Lively can be controlled with command line arguments from terminal.
-* Can be paired with third party scripting software like AutoHotkey.
+* Integrate with other languages like Python or scripting software AutoHotKey.
 * [Learn more..](https://github.com/rocksdanister/lively/wiki/Command-Line-Controls)
 #### Lively API
-<img src="/resources/hw_api.gif" width="600" height="338"/>
+<img src="/resources/music_api.gif" width="600" height="338"/>
 
 * Powerful set of API for developers to create interactive wallpapers.
-* Get system information, audio graph, music information..
+* Get hardware readings, audio graph, music information..
 * [Learn more..](https://github.com/rocksdanister/lively/wiki/API)
-#### Taskbar Customization
-<img src="/resources/taskbar_theme.gif" width="600" height="338"/>
+#### Machine Learning
+<img src="/resources/wallpaper_depth.gif" width="600" height="338"/>
 
-* Several system taskbar theme : Clear, Blur, Fluent..
-* Can adapt taskbar color based on live wallpaper color.
-* [Learn more..](https://github.com/rocksdanister/lively/wiki/Taskbar)
-#### & more
-- Easy to use; Just drag'n'drop media files & webpages into lively window to set it as wallpaper.
-- Hardware accelerated video playback, powered by mpv player.
-- Interactive webgl wallpapers, powered by lightweight chromium engine Cef.
-- Windows 10 fluent design, native windows theme.
-- Efficient, Lively is a native .net core application.
+* Leverage Machine Learning inference to create dynamic wallpapers.
+* [Learn more..](https://github.com/rocksdanister/lively/wiki/Machine-Learning)
+#### More Features
+- Minimal webpage renderer powered by chromium.
+- Hardware accelerated video playback using mpv/vlc player with customizable video filters.
+- Easy to use; Just drag'n'drop media or webpages into lively to set as wallpaper.
+- Latest Windows 11 design using WinUI 3 + WindowsAppSDK framework.
+- Efficient, Lively is native application designed for Windows.
 - Fully opensource & free; no blackmagic, no features behind paywall.
-- Supports converting any wallpaper to video via screen recording.
+- Shadertoy.com urls are supported as wallpaper.
 #### Performance
  * Wallpaper playback pauses when fullscreen application/games run on the machine (~0% cpu, gpu usage). 
  * Set wallpaper playback rules based on running foreground application.
  * Can be set to pause wallpaper when running on battery power (laptops.)
  * Wallpaper automatically pauses when running remote desktop session.
-#### Multiple displays
-- Supports any number of monitors.
-- Wallpaper adjusts automatically to monitor settings change.
-- Span single wallpaper across all screens.
-- Duplicate same wallpaper across all screens.
-- HiDPI and Ultrawide resolutions supported.
 
-**_I'm not officially affiliated with Unity technologies, godot, shadertoy;_**
+**_Lively is not officially affiliated with Unity technologies, godot, shadertoy;_**
 ## Download
-##### Latest version: v1.7.2.6 (Windows 10 1903 or above)[What's new?](https://github.com/rocksdanister/lively/releases/tag/v1.7.2.6)
-- [`Installer`][direct-full-win32] 
+##### Website: [livelywallpaper.net](https://livelywallpaper.net)
 
-SHA256: 8bf189dc5a0cdab5db905cbff4907d796d416f50df82eaedbc7e2c20e1a38cc2
-     
-[direct-full-win32]: https://github.com/rocksdanister/lively/releases/download/v1.7.2.6/lively_setup_x86_full_v1726.exe
+##### Microsoft Store (Windows 10 1809 or above)
 
-Installer will give Smartscreen warning, [discussion.](https://github.com/rocksdanister/lively/issues/9)
+[<img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" width="142px" height="52px">](https://apps.microsoft.com/store/detail/9NTM2QC6QWS7)
 
-<a href='//www.microsoft.com/store/apps/9ntm2qc6qws7?cid=storebadge&ocid=badge'><img src='https://developer.microsoft.com/store/badges/images/English_get-it-from-MS.png' alt='English badge' width="142px" height="52px"/></a>
+##### [Installer (Windows 10 1903 or above)](https://github.com/rocksdanister/lively/releases/latest)
 
 [Which version do I download?](https://github.com/rocksdanister/lively/wiki/Differences-Between-Distributions)
-## Problems
-See github [issues.](https://github.com/rocksdanister/lively/issues)
-
-## Contributing
-
-#### Coding
-Pull requests are welcome, check [guidelines](https://github.com/rocksdanister/lively/wiki/Contributing-Guidelines) for further instructions.
-
-#### Translation
-Help translate lively to other <a href="https://github.com/rocksdanister/lively-translations">languages.</a>
 
 ## Support
-You can always help development by buying me a cup of coffee(paypal):
-[![ko-fi](https://www.ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/P5P1U8NQ)
+Are you a Lively fan and want to help out? here are some options..
+
+#### Programmer
+Code contributions are welcome, [learn more..](https://github.com/rocksdanister/lively/wiki/Contributing-Guidelines)
+
+#### Designer
+Help improve UI/UX of Lively, [learn more..](https://github.com/rocksdanister/lively/wiki/Contributing-Guidelines)
+
+#### Localization
+Help translate Lively to more languages, [learn more..](https://github.com/rocksdanister/lively-translations)
+
+#### Suggestions & Bug report
+Suggest new features or file bug reports to improve Lively, [learn more..](https://github.com/rocksdanister/lively/issues)
+
+#### Spread the word
+Star this repository, leave a Microsoft store review or tell your friend.. any help is welcome :)
 
 ## License
-Lively v1.0 onwards is licensed under GPL-3.
+Lively is licensed under [GPL-v3.](https://github.com/rocksdanister/lively/blob/core-separation/LICENSE)

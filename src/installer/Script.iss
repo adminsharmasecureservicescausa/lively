@@ -2,21 +2,17 @@
 ; https://jrsoftware.org/isinfo.php
 
 #define MyAppName "Lively Wallpaper"
-#define MyAppVersion "1.7.2.0"
+#define MyAppVersion "2.0.7.2"
 #define MyAppPublisher "rocksdanister"
 #define MyAppURL "https://github.com/rocksdanister/lively"
-#define MyAppExeName "livelywpf.exe"
+#define MyAppExeName "Lively.exe"
 
 [CustomMessages]
-english.RunAtStartup=Start with Windows
-chinese.RunAtStartup=开机自启动
-russian.RunAtStartup=Включение с Windows
-spanish.RunAtStartup=Iniciar con Windows
-
 english.DeleteEverythigMsgBox=Do you want to delete data folder?
-chinese.DeleteEverythigMsgBox=Do you want to delete data folder?
-russian.DeleteEverythigMsgBox=Do you want to delete data folder?
-spanish.DeleteEverythigMsgBox=Do you want to delete data folder?
+russian.DeleteEverythigMsgBox=Вы хотите удалить папку данных?
+spanish.DeleteEverythigMsgBox=¿Desea eliminar la carpeta de datos?
+chinese.DeleteEverythigMsgBox=您要删除数据文件夹吗？
+korean.DeleteEverythigMsgBox=데이터 폴더를 삭제하시겠습니까?
 
 [Setup]
 ; NOTE: The value of AppId uniquely identifies this application. Do not use the same AppId value in installers for other applications.
@@ -55,29 +51,57 @@ UninstallDisplayIcon={app}\{#MyAppExeName}
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"; LicenseFile: "License\License.txt";
-Name: "chinese"; MessagesFile: "Setup Languages\ChineseSimplified.isl"
 Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl";
 Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl";
+Name: "japanese"; MessagesFile: "compiler:Languages\Japanese.isl";
+Name: "bulgarian"; MessagesFile: "compiler:Languages\Bulgarian.isl";
+Name: "catalan"; MessagesFile: "compiler:Languages\Catalan.isl";
+Name: "czech"; MessagesFile: "compiler:Languages\Czech.isl";
+Name: "dutch"; MessagesFile: "compiler:Languages\Dutch.isl";
+Name: "finnish"; MessagesFile: "compiler:Languages\Finnish.isl";
+Name: "french"; MessagesFile: "compiler:Languages\French.isl";
+Name: "german"; MessagesFile: "compiler:Languages\German.isl";
+Name: "hebrew"; MessagesFile: "compiler:Languages\Hebrew.isl";
+Name: "hungarian"; MessagesFile: "compiler:Languages\Hungarian.isl";
+Name: "italian"; MessagesFile: "compiler:Languages\Italian.isl";
+Name: "norwegian"; MessagesFile: "compiler:Languages\Norwegian.isl";
+Name: "polish"; MessagesFile: "compiler:Languages\Polish.isl";
+Name: "ukrainian"; MessagesFile: "compiler:Languages\Ukrainian.isl";
+Name: "turkish"; MessagesFile: "compiler:Languages\Turkish.isl";
+Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl";
+Name: "portuguese"; MessagesFile: "compiler:Languages\Portuguese.isl";
+Name: "turkish"; MessagesFile: "compiler:Languages\Turkish.isl";
+Name: "chinese"; MessagesFile: "Languages\ChineseSimplified.isl";
+Name: "traditionalchinese"; MessagesFile: "Languages\ChineseTraditional.isl";
+Name: "arabic"; MessagesFile: "Languages\Arabic.isl";
+Name: "vietnamese"; MessagesFile: "Languages\Vietnamese.isl";
+Name: "greek"; MessagesFile: "Languages\Greek.isl";
+Name: "indonesian"; MessagesFile: "Languages\Indonesian.isl";
+Name: "korean"; MessagesFile: "Languages\Korean.isl";
+Name: "swedish"; MessagesFile: "Languages\Swedish.isl";
+Name: "serbiancyrillic"; MessagesFile: "Languages\SerbianCyrillic.isl";
+Name: "serbianlatin"; MessagesFile: "Languages\SerbianLatin.isl";
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; 
 ;GroupDescription: "{cm:AdditionalIcons}"
-Name: "windowsstartup";Description: "{cm:RunAtStartup}" 
+Name: "windowsstartup";Description: "{cm:AutoStartProgram,{#MyAppName}}" 
 
 [Registry]
 ;current user only
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "livelywpf"; ValueData: """{app}\livelywpf.exe"""; Flags: uninsdeletevalue; Tasks:windowsstartup
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "Lively"; ValueData: """{app}\Lively.exe"""; Flags: uninsdeletevalue; Tasks:windowsstartup
 
 ;[UninstallDelete]
 
 [Files]
 Source: "VC\VC_redist.x86.exe"; DestDir: {tmp}; Flags: deleteafterinstall
-Source: "dotnetcore\windowsdesktop-runtime-3.1.19-win-x86.exe"; DestDir: {tmp}; Flags: deleteafterinstall
-Source: "dotnetcore\netcorecheck.exe"; DestDir: {tmp}; Flags: deleteafterinstall
-
+; https://docs.microsoft.com/en-us/windows/apps/windows-app-sdk/deploy-unpackaged-apps
+;Source: "WindowsAppRuntime\WindowsAppRuntimeInstall_x86.exe"; DestDir: {tmp}; Flags: deleteafterinstall
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files
-Source: "Release\livelywpf.exe"; DestDir: "{app}"; Flags: ignoreversion;
+Source: "Release\Lively.exe"; DestDir: "{app}"; Flags: ignoreversion;
 Source: "Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs;
+Source: "dotnetcore\windowsdesktop-runtime-8.0.2-win-x86.exe"; DestDir: {tmp}; Flags: deleteafterinstall
+Source: "dotnetcore\netcorecheck.exe"; DestDir: {tmp}; Flags: deleteafterinstall
 
 [Icons]
 Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
@@ -86,9 +110,9 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall; Check: AutoLaunch 
 ;skipifsilent
-Filename: "{tmp}\VC_redist.x86.exe"; Parameters: /install /quiet /norestart; Check: VCRedistNeedsInstall and DependencyInstall; StatusMsg: Installing Visual C++ Redistributable...
-;todo:write loop for Check
-Filename: "{tmp}\windowsdesktop-runtime-3.1.19-win-x86.exe"; Parameters: /install /quiet /norestart; Check: NetCoreNeedsInstall('3.1.19') and DependencyInstall;  StatusMsg: Installing .Net Core 3.1.19...
+Filename: "{tmp}\VC_redist.x86.exe"; Parameters: /install /quiet /norestart; Check: VCRedistNeedsInstall; StatusMsg: Installing Visual C++ Redistributable...
+;Filename: "{tmp}\WindowsAppRuntimeInstall_x86.exe"; Parameters: --quiet; Check: DependencyInstall; Flags: runhidden; StatusMsg: Installing Windows App SDK...
+Filename: "{tmp}\windowsdesktop-runtime-8.0.2-win-x86.exe"; Parameters: /install /quiet /norestart; Check: NetCoreNeedsInstall('8.0.2');  StatusMsg: Installing .Net Core 8.0.2...
 
 [Code]
 var
@@ -261,11 +285,6 @@ begin
       Result := False;
       Exit;
     end;
-end;
-
-function DependencyInstall(): Boolean;
-begin
-  Result := CmdLineParamNotExists('/NODEPENDENCIES');
 end;
 
 function AutoLaunch(): Boolean;
